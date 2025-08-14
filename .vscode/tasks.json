@@ -1,0 +1,59 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    // clang-format
+    {
+      "type": "cmake",
+      "command": "build",
+      "group": "none",
+      "label": "Run clang-format",
+      "detail": "Run clang-format on project content",
+      "targets": [
+        "clang-format-check"
+      ],
+      "presentation": {
+        "echo": true,
+        "reveal": "silent",
+        "focus": false,
+        "panel": "dedicated",
+        "showReuseMessage": false,
+        "clear": true
+      }
+    },
+    // clang-tidy
+    {
+      "type": "cmake",
+      "command": "build",
+      "group": "none",
+      "label": "Run clang-tidy",
+      "detail": "Run clang-tidy on project content",
+      "targets": [
+        "clang-tidy"
+      ],
+      "presentation": {
+        "echo": true,
+        "reveal": "silent",
+        "focus": false,
+        "panel": "dedicated",
+        "showReuseMessage": false,
+        "clear": true
+      },
+      "problemMatcher": [
+        {
+          "owner": "clang-tidy",
+          "fileLocation": [
+            "relative",
+            "${workspaceFolder}"
+          ],
+          "pattern": {
+            "regexp": "^([^:]+):(\\d+):(\\d+):\\s+(.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "message": 4
+          }
+        }
+      ]
+    }
+  ]
+}

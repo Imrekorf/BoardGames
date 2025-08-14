@@ -1,0 +1,40 @@
+CompileFlags:
+    CompilationDatabase: build/
+    # Uncomment the following when compiling with llvm toolchain
+    Remove: [
+        "--target=*",
+        "-mcpu=*",
+        "-mfpu=*",
+        "-mfloat-abi=*"
+    ]
+    Add: [
+        -Wno-empty-translation-unit,
+        -Wno-unused-variable,
+        -Wno-unused-const-variable,
+        -Wno-unused-function,
+        
+    #     "--target=thumbv8m.main-none-unknown-eabihf",
+    #     "-mcpu=cortex-m33",
+    #     "-mfpu=fpv5-sp-d16",
+    #     "-mfloat-abi=hard"
+    ]
+Index:
+    Background: Build
+
+Style:
+    QuotedHeaders: "src/.*"
+
+Completion:
+    AllScopes: Yes
+    ArgumentLists: OpenDelimiter
+
+InlayHints:
+    Enabled: true
+    ParameterNames: true
+    DeducedTypes: true
+    Designators: true
+    BlockEnd: true
+    DefaultArguments: true
+
+Hover:
+    ShowAKA: true

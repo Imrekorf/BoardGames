@@ -1,0 +1,3 @@
+set(CLANG_TIDY_BIN_NAME clang-tidy)
+set(CLANG_TIDY_CONFIG_FILE ${PROJECT_SOURCE_DIR}/.clang-tidy)
+set(CLANG_TIDY_ROOT_DIR "$ENV{QUANT_TOOLCHAINS}/llvm-mingw-20250709-ucrt-x86_64/bin")

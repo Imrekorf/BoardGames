@@ -1,0 +1,2 @@
+set(CLANG_FORMAT_BIN_NAME clang-format)
+set(CLANG_FORMAT_ROOT_DIR "$ENV{QUANT_TOOLCHAINS}/llvm-mingw-20250709-ucrt-x86_64/bin")

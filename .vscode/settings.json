@@ -1,0 +1,90 @@
+{
+  "cmake.options.statusBarVisibility": "compact",
+  "cmake.configureOnOpen": true,
+  "cmake.configureOnEdit": true,
+  "cmake.sourceDirectory": "${workspaceFolder}",
+  "cmake.copyCompileCommands": "${workspaceFolder}/build/compile_commands.json",
+  "cmake.debugConfig": {
+    "type": "cppdbg",
+    "request": "launch",
+    "name": "Debug Target",
+    "program": "${command:cmake.launchTargetPath}",
+    "args": [],
+    "stopAtEntry": false,
+    "cwd": "${workspaceFolder}",
+    "environment": [],
+    "externalConsole": false,
+    "MIMode": "gdb",
+    "setupCommands": [
+      {
+        "description": "Enable pretty-printing for gdb",
+        "text": "-enable-pretty-printing",
+        "ignoreFailures": true
+      }
+    ]
+  },
+  "cmake.launchBehavior": "reuseTerminal",
+  "clangd.arguments": [
+    "--enable-config",
+    "--clang-tidy"
+  ],
+  "clangd.onConfigChanged": "restart",
+  "editor.formatOnSave": true,
+  "markdown.extension.completion.enabled": true,
+  "markdown.extension.toc.levels": "1..4",
+  "markdown.preview.scrollEditorWithPreview": false,
+  "markdown.preview.scrollPreviewWithEditor": false,
+  "[xml]": {
+    "editor.formatOnSave": false
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "vscode.json-language-features"
+  },
+  "[markdown]": {
+    "editor.defaultFormatter": "yzhang.markdown-all-in-one"
+  },
+  "[cpp]": {
+    "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd"
+  },
+  "better-comments.tags": [
+    {
+      "tag": "!",
+      "color": "#FF2D00",
+      "strikethrough": false,
+      "underline": false,
+      "backgroundColor": "transparent",
+      "bold": false,
+      "italic": false
+    },
+    {
+      "tag": "?",
+      "color": "#3498DB",
+      "strikethrough": false,
+      "underline": false,
+      "backgroundColor": "transparent",
+      "bold": false,
+      "italic": false
+    },
+    {
+      "tag": "todo",
+      "color": "#FF8C00",
+      "strikethrough": false,
+      "underline": false,
+      "backgroundColor": "transparent",
+      "bold": false,
+      "italic": false
+    }
+  ],
+  "doxdocgen.file.copyrightTag": [
+    "@copyright {year} Imre Korf."
+  ],
+  "doxdocgen.file.fileOrder": [
+    "file",
+    "author",
+    "date",
+    "copyright"
+  ],
+  "doxdocgen.generic.useGitUserEmail": true,
+  "doxdocgen.generic.useGitUserName": true,
+  "doxdocgen.generic.paramTemplate": "@param[in] {param} "
+}

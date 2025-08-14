@@ -1,0 +1,135 @@
+{
+    "version": 10,
+    "cmakeMinimumRequired": {
+        "major": 4,
+        "minor": 0,
+        "patch": 0
+    },
+    "configurePresets": [
+        {
+            "name": "Version",
+            "displayName": "Version",
+            "description": "Version configuration for C and C++",
+            "hidden": true,
+            "cacheVariables": {
+                "CMAKE_C_EXTENSIONS": "OFF",
+                "CMAKE_C_STANDARD": "17",
+                "CMAKE_CXX_STANDARD": "20"
+            }
+        },
+        {
+            "name": "Release",
+            "displayName": "Release",
+            "description": "Release configuration for any generator",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "CMAKE_C_FLAGS_RELEASE": "-O2 -DNDEBUG",
+                "CMAKE_CXX_FLAGS_RELEASE": "-O2 -DNDEBUG",
+                "CMAKE_ASM_FLAGS_RELEASE": ""
+            },
+            "hidden": true
+        },
+        {
+            "name": "Debug",
+            "displayName": "Debug",
+            "description": "Debug configuration for any generator",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_C_FLAGS_DEBUG": "-g3 -Og",
+                "CMAKE_CXX_FLAGS_DEBUG": "-g3 -Og",
+                "CMAKE_ASM_FLAGS_DEBUG": ""
+            },
+            "hidden": true
+        },
+        {
+            "name": "Clang",
+            "displayName": "Clang",
+            "description": "Configuration using Clang for testing on local machine",
+            "cacheVariables": {
+                "C_WARNING_FLAGS": "-Wall;-Wextra;-pedantic;-Wunused;-Wuninitialized;-Wmissing-declarations;-Wconversion;-Wpointer-arith;-Wshadow;-Waggregate-return;-Wfloat-equal",
+                "CXX_WARNING_FLAGS": "-Wall;-Wextra;-pedantic;-Wunused;-Wuninitialized;-Wmissing-declarations;-Wconversion;-Wpointer-arith;-Wshadow;-Waggregate-return;-Wfloat-equal",
+                "DEFINES": ""
+            },
+            "hidden": true
+        },
+        {
+            "name": "ClangDebug",
+            "displayName": "Debug",
+            "description": "Debug configuration for local machine",
+            "binaryDir": "build/Debug",
+            "generator": "Ninja",
+            "inherits": [
+                "Clang",
+                "Debug",
+                "Version"
+            ],
+            "cacheVariables": {
+                "TARGET_GROUP": "Debug"
+            }
+        },
+        {
+            "name": "ClangRelease",
+            "displayName": "Release",
+            "description": "Release configuration for local machine",
+            "binaryDir": "build/Release",
+            "generator": "Ninja",
+            "inherits": [
+                "Clang",
+                "Release",
+                "Version"
+            ],
+            "cacheVariables": {
+                "TARGET_GROUP": "Release"
+            }
+        },
+        {
+            "name": "ClangTest",
+            "displayName": "Test",
+            "description": "Test configuration for local machine",
+            "binaryDir": "build/test",
+            "generator": "Ninja",
+            "inherits": [
+                "Clang",
+                "Debug",
+                "Version"
+            ],
+            "cacheVariables": {
+                "TARGET_GROUP": "test"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "Debug",
+            "displayName": "Debug",
+            "description": "Debug build preset",
+            "configurePreset": "ClangDebug"
+        },
+        {
+            "name": "Release",
+            "displayName": "Release",
+            "description": "Release build preset",
+            "configurePreset": "ClangRelease"
+        },
+        {
+            "name": "Test",
+            "displayName": "Test",
+            "description": "Test build preset",
+            "configurePreset": "ClangTest"
+        }
+    ],
+    "testPresets": [
+        {
+            "name": "Nightly",
+            "description": "Tests performed nightly to ensure code quality",
+            "displayName": "",
+            "configurePreset": "ClangTest",
+            "filter": {
+                "include": {
+                    "label": "nightly"
+                }
+            }
+        }
+    ],
+    "packagePresets": []
+}

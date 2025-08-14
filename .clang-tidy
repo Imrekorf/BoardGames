@@ -1,0 +1,99 @@
+---
+Checks:
+  - "clang-diagnostic-*"
+  - "-clang-diagnostic-unused-command-line-argument"
+  - "clang-analyzer-*"
+  - "cppcoreguidelines-*"
+  - "modernize-*"
+  - "modernize-use-trailing-return-type"
+  - "performance-*"
+  - "portability-*"
+  - "readability-*"
+  - "misc-*"
+  - "-misc-include-cleaner"
+  - "-readability-uppercase-literal-suffix"
+  - "-readability-function-cognitive-complexity"
+  - "-cppcoreguidelines-macro-to-enum"
+  - "-modernize-macro-to-enum"
+FormatStyle: llvm
+CheckOptions:
+  - { key: cert-dcl16-c.NewSuffixes, value: "L;LL;LU;LLU" }
+  - { key: cert-oop54-cpp.WarnOnlyIfThisHasSuspiciousField, value: false }
+  - { key: modernize-use-override.IgnoreDestructors, value: false }
+  - { key: misc-non-private-member-variables-in-classes.IgnoreClassesWithAllMemberVariablesBeingPublic, value: true }
+  - { key: readability-braces-around-statements.ShortStatementLines, value: "1" }
+  - { key: readability-function-size.StatementThreshold, value: "400" }
+  - { key: llvm-namespace-comments.ShortNamespaceLines, value: "10" }
+  - { key: llvm-namespace-comments.SpacesBeforeComments, value: "1" }
+  - { key: modernize-loop-convert.MaxCopySize, value: "16" }
+  - { key: modernize-loop-convert.MinConfidence, value: reasonable }
+  - { key: modernize-loop-convert.NamingStyle, value: CamelCase }
+  - { key: modernize-pass-by-value.IncludeStyle, value: llvm }
+  - { key: modernize-replace-auto-ptr.IncludeStyle, value: llvm }
+  - { key: modernize-use-nullptr.NullMacros, value: "NULL" }
+  - { key: readability-identifier-naming.AbstractClassCase, value: CamelCase }
+  - { key: readability-identifier-naming.CheckAnonFieldInParent, value: true }
+  - { key: readability-identifier-naming.ClassCase, value: CamelCase }
+  - { key: readability-identifier-naming.ClassConstantCase, value: CamelCase }
+  - { key: readability-identifier-naming.ClassMemberCase, value: camelBack }
+  - { key: readability-identifier-naming.ClassMethodCase, value: CamelCase }
+  - { key: readability-identifier-naming.ConceptCase, value: CamelCase }
+  - { key: readability-identifier-naming.ConstantCase, value: CamelCase }
+  - { key: readability-identifier-naming.ConstantMemberCase, value: CamelCase }
+  - { key: readability-identifier-naming.ConstantParameterCase, value: camelBack }
+  - { key: readability-identifier-naming.ConstantPointerParameterCase, value: camelBack }
+  - { key: readability-identifier-naming.ConstexprFunctionCase, value: CamelCase }
+  - { key: readability-identifier-naming.ConstexprMethodCase, value: CamelCase }
+  - { key: readability-identifier-naming.ConstexprVariableCase, value: CamelCase }
+  - { key: readability-identifier-naming.EnumCase, value: CamelCase }
+  - { key: readability-identifier-naming.EnumConstantCase, value: CamelCase }
+  - { key: readability-identifier-naming.FunctionCase, value: CamelCase }
+  - { key: readability-identifier-naming.GlobalConstantPrefix, value: "" }
+  - { key: readability-identifier-naming.GlobalConstantCase, value: CamelCase }
+  - { key: readability-identifier-naming.GlobalConstantPointerPrefix, value: "g" }
+  - { key: readability-identifier-naming.GlobalConstantPointerCase, value: CamelCase }
+  - { key: readability-identifier-naming.GlobalFunctionCase, value: CamelCase }
+  - { key: readability-identifier-naming.GlobalPointerPrefix, value: "g" }
+  - { key: readability-identifier-naming.GlobalPointerCase, value: CamelCase }
+  - { key: readability-identifier-naming.GlobalVariablePrefix, value: "g" }
+  - { key: readability-identifier-naming.GlobalVariableCase, value: CamelCase }
+  - { key: readability-identifier-naming.IgnoreMainLikeFunctions, value: true }
+  - { key: readability-identifier-naming.InlineNamespaceCase, value: CamelCase }
+  - { key: readability-identifier-naming.LocalConstantCase, value: CamelCase }
+  - { key: readability-identifier-naming.LocalConstantPointerPrefix, value: "p" }
+  - { key: readability-identifier-naming.LocalConstantPointerCase, value: CamelCase }
+  - { key: readability-identifier-naming.LocalPointerPrefix, value: "p" }
+  - { key: readability-identifier-naming.LocalPointerCase, value: CamelCase }
+  - { key: readability-identifier-naming.LocalVariableCase, value: camelBack }
+  - { key: readability-identifier-naming.MemberPrefix, value: "" }
+  - { key: readability-identifier-naming.MemberCase, value: CamelCase }
+  - { key: readability-identifier-naming.MethodCase, value: CamelCase }
+  - { key: readability-identifier-naming.NamespaceCase, value: CamelCase }
+  - { key: readability-identifier-naming.ParameterCase, value: camelBack }
+  - { key: readability-identifier-naming.ParameterPackCase, value: camelBack }
+  - { key: readability-identifier-naming.PointerParameterPrefix, value: "p" }
+  - { key: readability-identifier-naming.PointerParameterCase, value: CamelCase }
+  - { key: readability-identifier-naming.PrivateMemberPrefix, value: "_" }
+  - { key: readability-identifier-naming.PrivateMemberCase, value: camelBack }
+  - { key: readability-identifier-naming.PrivateMethodCase, value: CamelCase }
+  - { key: readability-identifier-naming.ProtectedMemberPrefix, value: "_" }
+  - { key: readability-identifier-naming.ProtectedMemberCase, value: camelBack }
+  - { key: readability-identifier-naming.ProtectedMethodCase, value: CamelCase }
+  - { key: readability-identifier-naming.PublicMemberCase, value: camelBack }
+  - { key: readability-identifier-naming.PublicMethodCase, value: CamelCase }
+  - { key: readability-identifier-naming.ScopedEnumConstantCase, value: CamelCase }
+  - { key: readability-identifier-naming.StaticConstantPrefix, value: "s" }
+  - { key: readability-identifier-naming.StaticConstantCase, value: CamelCase }
+  - { key: readability-identifier-naming.StaticVariablePrefix, value: "s" }
+  - { key: readability-identifier-naming.StaticVariableCase, value: CamelCase }
+  - { key: readability-identifier-naming.StructCase, value: CamelCase }
+  - { key: readability-identifier-naming.TemplateParameterCase, value: CamelCase }
+  - { key: readability-identifier-naming.TemplateTemplateParameterCase, value: CamelCase }
+  - { key: readability-identifier-naming.TypeAliasCase, value: CamelCase }
+  - { key: readability-identifier-naming.TypedefCase, value: CamelCase }
+  - { key: readability-identifier-naming.TypeTemplateParameterCase, value: CamelCase }
+  - { key: readability-identifier-naming.UnionCase, value: CamelCase }
+  - { key: readability-identifier-naming.ValueTemplateParameterCase, value: CamelCase }
+  - { key: readability-identifier-naming.VariableCase, value: camelBack }
+  - { key: readability-identifier-naming.VirtualMethodCase, value: CamelCase }
+  - { key: cppcoreguidelines-avoid-non-const-global-variables.AllowInternalLinkage, value: true }

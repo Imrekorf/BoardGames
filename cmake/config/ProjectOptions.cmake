@@ -16,7 +16,6 @@ target_compile_features(options INTERFACE c_std_23 cxx_std_23)
 
 set_target_properties(options PROPERTIES
     CXX_EXTENSIONS OFF
-    EXPORT_COMPILE_COMMANDS TRUE
     C_STANDARD_REQUIRED ON
     CXX_STANDARD_REQUIRED ON
 )

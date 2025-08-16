@@ -1,10 +1,8 @@
-# Please see README.md for build instructions
-
 cmake_minimum_required(VERSION 4.0)
 
 # Project configuration
-project(Chess
-    DESCRIPTION "Chess Game"
+project(BoardGames
+    DESCRIPTION "Collection of classic board games"
     VERSION 1.0.0
     LANGUAGES C CXX ASM)
 
@@ -19,6 +17,7 @@ if(CMAKE_PROJECT_NAME STREQUAL PROJECT_NAME)
     # Let's nicely support folders in IDEs
     set_property(GLOBAL PROPERTY USE_FOLDERS ON)
 
+    set(CMAKE_EXPORT_COMPILE_COMMANDS 	TRUE 	CACHE INTERNAL "")
     # Testing only available if this is the main app
     # Note this needs to be done in the main CMakeLists
     # since it calls enable_testing, which must be in the

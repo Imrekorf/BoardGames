@@ -31,6 +31,10 @@ CheckOptions:
   - { key: modernize-pass-by-value.IncludeStyle, value: llvm }
   - { key: modernize-replace-auto-ptr.IncludeStyle, value: llvm }
   - { key: modernize-use-nullptr.NullMacros, value: "NULL" }
+  - { key: cppcoreguidelines-avoid-non-const-global-variables.AllowInternalLinkage, value: true }
+  - { key: cppcoreguidelines-special-member-functions.AllowSoleDefaultDtor, value: true }
+  - { key: cppcoreguidelines-special-member-functions.AllowMissingMoveFunctions, value: true }
+  - { key: cppcoreguidelines-special-member-functions.AllowMissingMoveFunctionsWhenCopyIsDeleted, value: true }
   - { key: readability-identifier-naming.AbstractClassCase, value: CamelCase }
   - { key: readability-identifier-naming.CheckAnonFieldInParent, value: true }
   - { key: readability-identifier-naming.ClassCase, value: CamelCase }
@@ -96,4 +100,3 @@ CheckOptions:
   - { key: readability-identifier-naming.ValueTemplateParameterCase, value: CamelCase }
   - { key: readability-identifier-naming.VariableCase, value: camelBack }
   - { key: readability-identifier-naming.VirtualMethodCase, value: CamelCase }
-  - { key: cppcoreguidelines-avoid-non-const-global-variables.AllowInternalLinkage, value: true }

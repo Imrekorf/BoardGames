@@ -5,10 +5,10 @@ add_library(${PROJECT_NAME}::lCore ALIAS lCore)
 set(AllTargets ${AllTargets} ${PROJECT_NAME}::lCore PARENT_SCOPE)
 
 target_sources(lCore PRIVATE
-    dummy.cpp
     PUBLIC FILE_SET HEADERS
     BASE_DIRS ${PROJECT_CURRENT_SOURCE_DIR}
 )
+add_subdirectory(Model)
 
 # Link libraries
 target_link_libraries(lCore PUBLIC

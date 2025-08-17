@@ -16,4 +16,6 @@ namespace Model {
     }
 
     auto Player::GetColor() const -> Data::PlayerColor { return _color; }
+
+    auto Player::GetPieces() const -> const std::vector<Piece>& { return _pieces; }
 } // namespace Model

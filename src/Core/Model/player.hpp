@@ -31,5 +31,11 @@ namespace Model {
          * @return Data::PlayerColor
          */
         [[nodiscard]] auto GetColor() const -> Data::PlayerColor;
+
+        /**
+         * @brief Get the Pieces of the player
+         * @return const std::vector<Piece>&
+         */
+        [[nodiscard]] auto GetPieces() const -> const std::vector<Piece>&;
     };
 }; // namespace Model

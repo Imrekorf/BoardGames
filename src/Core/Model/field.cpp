@@ -19,6 +19,8 @@ namespace Model {
 
     auto Field::GetPiece() const -> std::optional<Piece> { return nullptr != _piece ? std::make_optional(*_piece) : std::nullopt; }
 
-    void Field::SetPiece(std::optional<Piece> piece) { _piece = piece ? new Piece(*piece) : nullptr; }
+    void Field::SetPiece(const Piece& piece) { _piece = &piece; }
+
+    void Field::ClearPiece() { _piece = nullptr; }
 
 } // namespace Model

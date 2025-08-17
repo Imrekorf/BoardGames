@@ -7,7 +7,6 @@
 
 #include "Model/game.hpp"
 #include "Data/game.hpp"
-#include "piece.hpp"
 #include <algorithm>
 
 using namespace Data;
@@ -17,20 +16,20 @@ namespace {
     constexpr auto GetSize(GameId game) -> size_t
     {
         switch (game) {
-            case GameId::Chess:    return ChessBoardSize;
-            case GameId::Checkers: return CheckersBoardSize;
-            case GameId::Shogi:    return ShogiBoardSize;
-            default:               return 0;
+            case GameId::Chess:        return Chess::BoardSize;
+            case GameId::IntrDraughts: return IntrDraughts::BoardSize;
+            case GameId::Shogi:        return Shogi::BoardSize;
+            default:                   return 0;
         }
     }
 
     constexpr auto GetPlayerCount(GameId game) -> size_t
     {
         switch (game) {
-            case GameId::Chess:    return ChessPlayerCount;
-            case GameId::Checkers: return CheckersPlayerCount;
-            case GameId::Shogi:    return ShogiPlayerCount;
-            default:               return 0;
+            case GameId::Chess:        return Chess::PlayerCount;
+            case GameId::IntrDraughts: return IntrDraughts::PlayerCount;
+            case GameId::Shogi:        return Shogi::PlayerCount;
+            default:                   return 0;
         }
     }
 
@@ -39,13 +38,23 @@ namespace {
         std::vector<Model::Piece> ret;
         switch (game) {
             case GameId::Chess:
-                std::ranges::for_each(ChessPieceList.begin(), ChessPieceList.end(), [&](auto piece) { ret.emplace_back(Model::Piece(piece)); });
-            case GameId::Checkers:
-                std::ranges::for_each(CheckersPieceList.begin(), CheckersPieceList.end(), [&](auto piece) { ret.emplace_back(Model::Piece(piece)); });
+                std::ranges::for_each(Chess::GamePieceList.begin(), Chess::GamePieceList.end(), [&](auto piece) {
+                    ret.emplace_back(Model::Piece(piece));
+                });
+                break;
+            case GameId::IntrDraughts:
+                for (auto i = 0ul; i < IntrDraughts::BoardSize / 2 * 4; ++i) {
+                    ret.emplace_back((IntrDraughts::Piece::Man));
+                }
+                break;
             case GameId::Shogi:
-                std::ranges::for_each(ShogiPieceList.begin(), ShogiPieceList.end(), [&](auto piece) { ret.emplace_back(Model::Piece(piece)); });
+                std::ranges::for_each(Shogi::GamePieceList.begin(), Shogi::GamePieceList.end(), [&](auto piece) {
+                    ret.emplace_back(Model::Piece(piece));
+                });
+                break;
             default: return {};
         }
+        return ret;
     }
 } // namespace
 
@@ -54,7 +63,21 @@ namespace Model {
         _board(GetSize(game))
     {
         for (size_t i = 0; i < GetPlayerCount(game); ++i) {
-            _players.emplace_back(static_cast<PlayerColor>(i), GetPieceList(game));
+            auto   pieceList = GetPieceList(game);
+            Player newPlayer{ static_cast<PlayerColor>(i), std::move(pieceList) };
+            _players.emplace_back(std::move(newPlayer));
         }
     }
+
+    auto Game::GetPlayer(Data::PlayerColor color) -> Player*
+    {
+        for (auto& player : _players) {
+            if (player.GetColor() == color) {
+                return &player;
+            }
+        }
+        return nullptr;
+    }
+
+    auto Game::GetBoard() -> Board& { return _board; }
 } // namespace Model

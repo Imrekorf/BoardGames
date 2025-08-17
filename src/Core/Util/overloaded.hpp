@@ -7,7 +7,7 @@
 
 #pragma once
 
-namespace Visit {
+namespace Util::Visit {
     // Helper for std::visit with lambdas
     template<class... Ts> struct Overloaded : Ts... {
         using Ts::operator()...;

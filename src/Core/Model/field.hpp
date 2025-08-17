@@ -15,8 +15,8 @@ namespace Model {
      * @brief Represents a field (square) on the chess board.
      */
     class Field {
-        Position _position; ///< The position of the field on the board.
-        Piece*   _piece;    ///< The piece occupying the field, if any.
+        Position     _position; ///< The position of the field on the board.
+        const Piece* _piece;    ///< The piece occupying the field, if any.
 
     public:
         /**
@@ -41,6 +41,11 @@ namespace Model {
          * @brief Sets the piece occupying the field.
          * @param[in] piece The piece to place on the field.
          */
-        void SetPiece(std::optional<Piece> piece);
+        void SetPiece(const Piece& piece);
+
+        /**
+         * @brief Clears the piece occupying the field, if any.
+         */
+        void ClearPiece();
     };
 } // namespace Model

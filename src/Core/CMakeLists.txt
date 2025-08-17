@@ -9,6 +9,7 @@ target_sources(lCore PRIVATE
     BASE_DIRS ${PROJECT_CURRENT_SOURCE_DIR}
 )
 add_subdirectory(Model)
+add_subdirectory(Controller)
 
 # Link libraries
 target_link_libraries(lCore PUBLIC

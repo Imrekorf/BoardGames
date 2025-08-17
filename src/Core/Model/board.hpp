@@ -38,6 +38,8 @@ namespace Model {
          * @param[in] column The vertical position of the field
          * @return Field the field
          */
-        auto GetField(Axis row, Axis column) -> Field&;
+        [[nodiscard]] auto GetField(Axis row, Axis column) -> Field&;
+
+        [[nodiscard]] auto GetWidth() const -> size_t;
     };
 } // namespace Model

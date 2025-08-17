@@ -31,4 +31,6 @@ namespace Model {
 
     auto Board::GetField(Axis row, Axis column) -> Field& { return _rows.at(row).at(column); }
 
+    auto Board::GetWidth() const -> size_t { return _rows.size(); }
+
 } // namespace Model

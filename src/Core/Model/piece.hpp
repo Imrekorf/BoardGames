@@ -8,7 +8,6 @@
 #pragma once
 
 #include "Data/game.hpp"
-#include "Data/piece.hpp"
 
 namespace Model {
     /**
@@ -32,6 +31,8 @@ namespace Model {
          * @return The Id of the piece as a constant reference to PieceId.
          */
         [[nodiscard]] auto GetId() const -> Data::PieceId;
+
+        [[nodiscard]] auto GetName() const -> std::string;
 
         /**
          * @brief Get the Score of the piece

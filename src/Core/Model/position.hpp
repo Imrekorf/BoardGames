@@ -8,12 +8,14 @@
 
 #pragma once
 
+#include <cstddef> // for size_t
+
 namespace Model {
 
     /**
      * @brief Alias for the axis type used in Position.
      */
-    using Axis = unsigned long;
+    using Axis = size_t;
 
     /**
      * @class Position

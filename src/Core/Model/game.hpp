@@ -22,6 +22,19 @@ namespace Model {
          * @param[in] game The game to construct
          */
         Game(Data::GameId game);
+
+        /**
+         * @brief Get the board of the game
+         * @return Board& The board
+         */
+        auto GetBoard() -> Board&;
+
+        /**
+         * @brief Get a player of the game
+         * @param[in] color the color of the player
+         * @return Player& The player
+         */
+        auto GetPlayer(Data::PlayerColor color) -> Player*;
     };
 
 } // namespace Model

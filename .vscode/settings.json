@@ -5,23 +5,13 @@
   "cmake.sourceDirectory": "${workspaceFolder}",
   "cmake.copyCompileCommands": "${workspaceFolder}/build/compile_commands.json",
   "cmake.debugConfig": {
-    "type": "cppdbg",
+    "type": "lldb",
     "request": "launch",
-    "name": "Debug Target",
+    "name": "Debug Target (lldb)",
     "program": "${command:cmake.launchTargetPath}",
     "args": [],
-    "stopAtEntry": false,
     "cwd": "${workspaceFolder}",
-    "environment": [],
-    "externalConsole": false,
-    "MIMode": "gdb",
-    "setupCommands": [
-      {
-        "description": "Enable pretty-printing for gdb",
-        "text": "-enable-pretty-printing",
-        "ignoreFailures": true
-      }
-    ]
+    "stopOnEntry": false,
   },
   "cmake.launchBehavior": "reuseTerminal",
   "clangd.arguments": [

@@ -34,4 +34,14 @@ namespace Controller {
                               [&](Data::IntrDraughts::Piece) { return Game::IntrDraughts::MoveIsValid(board, piece, oldPos, newPos); } },
                           piece.GetId());
     }
+
+    auto Board::IsValidPosition(const Model::Board& board, const Model::Position& pos) -> bool
+    {
+        return IsValidPosition(board, pos.GetX(), pos.GetY());
+    }
+
+    auto Board::IsValidPosition(const Model::Board& board, Model::Axis column, Model::Axis row) -> bool
+    {
+        return column >= 0 && column < static_cast<Model::Axis>(board.GetWidth()) && row >= 0 && row < static_cast<Model::Axis>(board.GetHeight());
+    }
 } // namespace Controller

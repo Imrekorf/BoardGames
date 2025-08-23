@@ -34,5 +34,22 @@ namespace Controller {
          */
         static auto MoveIsValid(const Model::Board& board, const Model::Piece& piece, const Model::Position& oldpos, const Model::Position& newpos)
             -> bool;
+
+        /**
+         * @brief Checks if a position is valid on the board.
+         * @param[in] board The game board.
+         * @param[in] pos The position to check.
+         * @return true if the position is valid, false otherwise.
+         */
+        static auto IsValidPosition(const Model::Board& board, const Model::Position& pos) -> bool;
+
+        /**
+         * @brief Checks if a position is valid on the board.
+         * @param[in] board The game board.
+         * @param[in] column The x-coordinate of the position.
+         * @param[in] row The y-coordinate of the position.
+         * @return true if the position is valid, false otherwise.
+         */
+        static auto IsValidPosition(const Model::Board& board, Model::Axis column, Model::Axis row) -> bool;
     };
 } // namespace Controller

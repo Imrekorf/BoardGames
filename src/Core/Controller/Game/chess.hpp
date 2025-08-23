@@ -37,6 +37,24 @@ namespace Controller::Game {
             -> bool;
 
         /**
+         * @brief Check if the king is in Check.
+         * @param[in] board The game board.
+         * @param[in] kingPosition The position of the king.
+         * @param[in] kingColor The color of the king.
+         * @return true if the king is in check, false otherwise.
+         */
+        static auto IsCheck(const Model::Board& board, const Model::Position& kingPosition, Data::PieceColor kingColor) -> bool;
+
+        /**
+         * @brief Check if the king is in checkmate.
+         * @param[in] board The game board.
+         * @param[in] kingPosition The position of the king.
+         * @param[in] kingColor The color of the king.
+         * @return true if the king is in checkmate, false otherwise.
+         */
+        static auto IsMate(const Model::Board& board, const Model::Position& kingPosition, Data::PieceColor kingColor) -> bool;
+
+        /**
          * @brief Get the possible moves for a chess piece.
          * @details This function returns all possible moves, regardless of position for a given chess piece based on its type.
          * @param[in] piece The chess piece to get moves for.

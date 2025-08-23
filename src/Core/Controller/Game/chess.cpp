@@ -6,6 +6,7 @@
  */
 
 #include "Controller/Game/chess.hpp"
+#include "Controller/board.hpp"
 #include <vector>
 
 namespace Controller::Game {
@@ -113,6 +114,101 @@ namespace Controller::Game {
             }
         }
         return false; // No piece found
+    }
+
+    auto Chess::IsCheck(const Model::Board& board, const Model::Position& kingPosition, Data::PieceColor kingColor) -> bool
+    {
+        if (!board.ReadField(kingPosition).HasPiece() || board.ReadField(kingPosition).GetPiece()->GetColor() != kingColor ||
+            std::get<Data::Chess::Piece>(board.ReadField(kingPosition).GetPiece()->GetId()) != Data::Chess::Piece::King)
+        {
+            throw std::runtime_error("Invalid king position for mate check");
+        }
+
+        // check surrounding fields for pieces of opposite color
+        for (Model::Axis dx = -1; dx <= 1; ++dx) {
+            for (Model::Axis dy = -1; dy <= 1; ++dy) {
+                if (dx == 0 && dy == 0) {
+                    continue; // skip the king's own position
+                }
+                auto checkPos = kingPosition + Model::Position(dx, dy);
+                if (Controller::Board::IsValidPosition(board, checkPos)) {
+                    const auto& checkField = board.ReadField(checkPos);
+                    if (checkField.HasPiece() && checkField.GetPiece()->GetColor() != kingColor) {
+                        // check if piece can move to king's position
+                        if (MoveIsValid(board, *checkField.GetPiece(), checkPos, kingPosition)) {
+                            return true; // Found a piece that can attack the king
+                        }
+                    }
+                }
+            }
+        }
+
+        // check for Knight movements
+        for (Model::Axis dx = -2; dx <= 2; ++dx) {
+            for (Model::Axis dy = -2; dy <= 2; ++dy) {
+                if ((std::abs(dx) == 2 && std::abs(dy) == 1) || (std::abs(dx) == 1 && std::abs(dy) == 2)) {
+                    auto checkPos = kingPosition + Model::Position(dx, dy);
+                    if (Controller::Board::IsValidPosition(board, checkPos)) {
+                        const auto& checkField = board.ReadField(checkPos);
+                        if (checkField.HasPiece() && checkField.GetPiece()->GetColor() != kingColor &&
+                            std::get<Data::Chess::Piece>(checkField.GetPiece()->GetId()) == Data::Chess::Piece::Knight)
+                        {
+                            return true; // Found a knight that can attack the king
+                        }
+                    }
+                }
+            }
+        }
+
+        // check for bishops, rooks and queens
+        for (Model::Axis dx = -static_cast<Model::Axis>(board.GetWidth()) + 1; dx < static_cast<Model::Axis>(board.GetWidth()); ++dx) {
+            for (Model::Axis dy = -static_cast<Model::Axis>(board.GetHeight()) + 1; dy < static_cast<Model::Axis>(board.GetHeight()); ++dy) {
+                if ((dx == 0 && dy == 0) || (dx != dy && dx != 0 && dy != 0)) {
+                    continue; // skip the king's own position
+                }
+                auto checkPos = kingPosition + Model::Position(dx, dy);
+                if (Controller::Board::IsValidPosition(board, checkPos)) {
+                    const auto& checkField = board.ReadField(checkPos);
+                    if (checkField.HasPiece() && checkField.GetPiece()->GetColor() != kingColor) {
+                        // check if piece can move to king's position
+                        if (MoveIsValid(board, *checkField.GetPiece(), checkPos, kingPosition)) {
+                            return true; // Found a piece that can attack the king
+                        }
+                    }
+                }
+            }
+        }
+
+        return false;
+    }
+
+    auto Chess::IsMate(const Model::Board& board, const Model::Position& kingPosition, Data::PieceColor kingColor) -> bool
+    {
+        if (!board.ReadField(kingPosition).HasPiece() || board.ReadField(kingPosition).GetPiece()->GetColor() != kingColor ||
+            std::get<Data::Chess::Piece>(board.ReadField(kingPosition).GetPiece()->GetId()) != Data::Chess::Piece::King)
+        {
+            throw std::runtime_error("Invalid king position for mate check");
+        }
+
+        // check if surrounding fields result in mate
+        for (Model::Axis dx = -1; dx <= 1; ++dx) {
+            for (Model::Axis dy = -1; dy <= 1; ++dy) {
+                if (dx == 0 && dy == 0) {
+                    continue; // skip the king's own position
+                }
+                auto newPos = kingPosition + Model::Position(dx, dy);
+                if (Controller::Board::IsValidPosition(board, newPos)) {
+                    if (MoveIsValid(board, Model::Piece(Data::Chess::Piece::King, kingColor), kingPosition, newPos)) {
+                        // Check if the king can move to the new position without being in check
+                        if (!IsCheck(board, newPos, kingColor)) {
+                            return false; // Found a valid move, not in mate
+                        }
+                    }
+                }
+            }
+        }
+
+        return true;
     }
 
     auto Chess::MoveIsValid(const Model::Board& board, const Model::Piece& piece, const Model::Position& oldPos, const Model::Position& newPos)

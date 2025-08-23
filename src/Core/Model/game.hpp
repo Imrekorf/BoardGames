@@ -34,7 +34,7 @@ namespace Model {
          * @param[in] color the color of the player
          * @return Player& The player
          */
-        auto GetPlayer(Data::PlayerColor color) -> Player*;
+        auto GetPlayer(Data::PieceColor color) -> Player*;
     };
 
 } // namespace Model

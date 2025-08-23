@@ -9,7 +9,16 @@
 
 namespace Data {
     /**
+     * @brief Represents the color of a piece.
+     */
+    enum class PieceColor : char {
+        White = 0, ///< White piece
+        Black = 1, ///< Black piece
+    };
+    /// @brief Number of piece colors.
+    static constexpr auto PieceColorCount = 2ul;
+    /**
      * @brief Type for piece score values.
      */
-    using PieceScore = unsigned int;
+    using PieceScore                      = unsigned int;
 } // namespace Data

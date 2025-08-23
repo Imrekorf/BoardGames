@@ -18,4 +18,25 @@ namespace Model {
 
     void Position::Set(Axis valX, Axis valY) { *this = Position(valX, valY); }
 
+    auto Position::operator+(const Position& other) const -> Position { return { _x + other._x, _y + other._y }; }
+
+    auto Position::operator-(const Position& other) const -> Position { return { _x - other._x, _y - other._y }; }
+
+    auto Position::operator==(const Position& other) const -> bool { return _x == other._x && _y == other._y; }
+
+    auto Position::operator!=(const Position& other) const -> bool { return !(*this == other); }
+
+    auto Position::operator+=(const Position& other) -> Position&
+    {
+        _x += other._x;
+        _y += other._y;
+        return *this;
+    }
+
+    auto Position::operator-=(const Position& other) -> Position&
+    {
+        _x -= other._x;
+        _y -= other._y;
+        return *this;
+    }
 } // namespace Model

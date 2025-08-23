@@ -38,6 +38,12 @@ namespace Model {
         [[nodiscard]] auto GetPiece() const -> std::optional<Piece>;
 
         /**
+         * @brief Checks if the field is occupied by a piece.
+         * @return true if the field has a piece, false otherwise.
+         */
+        [[nodiscard]] auto HasPiece() const -> bool;
+
+        /**
          * @brief Sets the piece occupying the field.
          * @param[in] piece The piece to place on the field.
          */

@@ -5,18 +5,15 @@
  * @copyright 2025 Imre Korf.
  */
 
-#include "Data/player.hpp"
 #include "Model/board.hpp"
 #include "Model/piece.hpp"
 #include <vector>
 
+#pragma once
+
 namespace Controller {
 
     class Board {
-        static void PlaceChessPieces(Model::Board& board, const std::vector<Model::Piece>& pieces, Data::PlayerColor color);
-        static void PlaceShogiPieces(Model::Board& board, const std::vector<Model::Piece>& pieces, Data::PlayerColor color);
-        static void PlaceIntrDraughtsPieces(Model::Board& board, const std::vector<Model::Piece>& pieces, Data::PlayerColor color);
-
     public:
         /**
          * @brief Place pieces on the board.
@@ -25,6 +22,17 @@ namespace Controller {
          * @param[in] pieces The pieces to place on the board.
          * @param[in] color The color of the player
          */
-        static void PlacePieces(Model::Board& board, const std::vector<Model::Piece>& pieces, Data::PlayerColor color);
+        static void PlacePieces(Model::Board& board, const std::vector<Model::Piece>& pieces, Data::PieceColor color);
+
+        /**
+         * @brief Checks if a move is valid for a given piece on the board.
+         * @param[in] board The game board.
+         * @param[in] piece The piece to move.
+         * @param[in] oldpos The current position of the piece.
+         * @param[in] newpos The target position for the move.
+         * @return True if the move is valid, false otherwise.
+         */
+        static auto MoveIsValid(const Model::Board& board, const Model::Piece& piece, const Model::Position& oldpos, const Model::Position& newpos)
+            -> bool;
     };
 } // namespace Controller

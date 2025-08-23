@@ -5,7 +5,6 @@
  * @copyright 2025 Imre Korf.
  */
 
-#include "Data/player.hpp"
 #include "Model/piece.hpp"
 #include <vector>
 
@@ -14,7 +13,7 @@
 namespace Model {
     class Player {
     private:
-        Data::PlayerColor  _color;
+        Data::PieceColor   _color;
         std::vector<Piece> _pieces;
 
     public:
@@ -24,13 +23,13 @@ namespace Model {
          * @param[in] color the color of the player
          * @param[in] pieces the pieces of the player
          */
-        Player(Data::PlayerColor color, std::vector<Piece> pieces);
+        Player(Data::PieceColor color, std::vector<Piece> pieces);
 
         /**
          * @brief Get the color of the player
-         * @return Data::PlayerColor
+         * @return Data::PieceColor
          */
-        [[nodiscard]] auto GetColor() const -> Data::PlayerColor;
+        [[nodiscard]] auto GetColor() const -> Data::PieceColor;
 
         /**
          * @brief Get the Pieces of the player

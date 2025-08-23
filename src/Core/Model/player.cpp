@@ -9,13 +9,13 @@
 #include <vector>
 
 namespace Model {
-    Player::Player(Data::PlayerColor color, std::vector<Piece> pieces) :
+    Player::Player(Data::PieceColor color, std::vector<Piece> pieces) :
         _color(color),
         _pieces(std::move(pieces))
     {
     }
 
-    auto Player::GetColor() const -> Data::PlayerColor { return _color; }
+    auto Player::GetColor() const -> Data::PieceColor { return _color; }
 
     auto Player::GetPieces() const -> const std::vector<Piece>& { return _pieces; }
 } // namespace Model

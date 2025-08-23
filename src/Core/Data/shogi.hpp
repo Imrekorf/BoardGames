@@ -27,6 +27,7 @@ namespace Data::Shogi {
         King,           ///< King
         PromotedPawn,   ///< Promoted Pawn
         PromotedLance,  ///< Promoted Lance
+        PromotedKnight, ///< Promoted Knight
         PromotedSilver, ///< Promoted Silver
         DragonHorse,    ///< Promoted Bishop (Dragon Horse)
         Dragon          ///< Promoted Rook (Dragon)
@@ -43,7 +44,7 @@ namespace Data::Shogi {
         BishopCount    = 1,  ///< Number of bishops.
         RookCount      = 1,  ///< Number of rooks.
         KingCount      = 1,  ///< Number of kings.
-        PieceTypeCount = 13, ///< Number of shogi piece types.
+        PieceTypeCount = 14, ///< Number of shogi piece types.
         /// @brief Total number of shogi pieces.
         PieceCount     = PawnCount + LanceCount + KnightCount + SilverCount + GoldCount + BishopCount + RookCount + KingCount,
     };
@@ -72,6 +73,7 @@ namespace Data::Shogi {
         std::pair{ Piece::King,           0u  },
         std::pair{ Piece::PromotedPawn,   7u  },
         std::pair{ Piece::PromotedLance,  6u  },
+        std::pair{ Piece::PromotedKnight, 6u  },
         std::pair{ Piece::PromotedSilver, 6u  },
         std::pair{ Piece::DragonHorse,    10u },
         std::pair{ Piece::Dragon,         11u }

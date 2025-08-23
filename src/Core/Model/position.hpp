@@ -8,6 +8,7 @@
 
 #pragma once
 
+#include <__bit_reference>
 #include <cstddef> // for size_t
 
 namespace Model {
@@ -15,7 +16,7 @@ namespace Model {
     /**
      * @brief Alias for the axis type used in Position.
      */
-    using Axis = size_t;
+    using Axis = long long;
 
     /**
      * @class Position
@@ -69,6 +70,45 @@ namespace Model {
          * @param[in] valY The new Y coordinate.
          */
         void Set(Axis valX, Axis valY);
+
+        /**
+         * @brief Adds two positions.
+         * @param[in] other The other position to add.
+         * @return Position The resulting position after addition.
+         */
+        auto operator+(const Position& other) const -> Position;
+        /**
+         * @brief Subtracts two positions.
+         * @param[in] other The other position to subtract.
+         * @return Position The resulting position after subtraction.
+         */
+        auto operator-(const Position& other) const -> Position;
+        /**
+         * @brief Compares two positions for equality.
+         * @param[in] other The other position to compare.
+         * @return true If the positions are equal.
+         * @return false If the positions are not equal.
+         */
+        auto operator==(const Position& other) const -> bool;
+        /**
+         * @brief Compares two positions for inequality.
+         * @param[in] other The other position to compare.
+         * @return true If the positions are not equal.
+         * @return false If the positions are equal.
+         */
+        auto operator!=(const Position& other) const -> bool;
+        /**
+         * @brief Adds two positions.
+         * @param[in] other The other position to add.
+         * @return Position& The resulting position after addition.
+         */
+        auto operator+=(const Position& other) -> Position&;
+        /**
+         * @brief Subtracts two positions.
+         * @param[in] other The other position to subtract.
+         * @return Position& The resulting position after subtraction.
+         */
+        auto operator-=(const Position& other) -> Position&;
     };
 
 } // namespace Model

@@ -21,8 +21,8 @@ namespace Data::IntrDraughts {
     };
 
     enum Constants : char {
-        BoardSize      = 10ul, ///< Size of the board
-        PlayerCount    = 2,    ///< Number of players
+        BoardSize      = 10, ///< Size of the board
+        PlayerCount    = 2,  ///< Number of players
         /// @brief Number of draughts piece types.
         PieceTypeCount = 2ul,
     };

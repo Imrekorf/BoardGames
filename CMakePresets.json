@@ -35,8 +35,8 @@
             "description": "Debug configuration for any generator",
             "cacheVariables": {
                 "CMAKE_BUILD_TYPE": "Debug",
-                "CMAKE_C_FLAGS_DEBUG": "-g3 -Og",
-                "CMAKE_CXX_FLAGS_DEBUG": "-g3 -Og",
+                "CMAKE_C_FLAGS_DEBUG": "-g -O0",
+                "CMAKE_CXX_FLAGS_DEBUG": "-g -O0",
                 "CMAKE_ASM_FLAGS_DEBUG": ""
             },
             "hidden": true
